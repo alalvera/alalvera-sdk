@@ -1,0 +1,50 @@
+{
+  "name": "@alalvera/sdk",
+  "version": "0.1.0",
+  "description": "Send finished chatbot conversations to Alalvera for an independent audit. Zero dependencies, never blocks or breaks the bot.",
+  "license": "MIT",
+  "homepage": "https://alalvera.net/sdk",
+  "author": {
+    "name": "Alalvera",
+    "email": "info@alalvera.net"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alalvera/alalvera-sdk.git",
+    "directory": "js"
+  },
+  "bugs": {
+    "email": "info@alalvera.net"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "redact.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "alalvera",
+    "chatbot",
+    "ai",
+    "audit",
+    "conversation"
+  ]
+}

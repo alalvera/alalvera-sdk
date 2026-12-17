@@ -1,0 +1,79 @@
+# Publishes one SDK per version tag (README.md, "Releases").
+#
+#   js-<version>  stages @alalvera/sdk on npm with provenance. Nothing goes live from CI alone: a maintainer
+#                 approves the staged version on npmjs.com with two-factor authentication.
+#   py-<version>  publishes alalvera on PyPI through trusted publishing (OIDC). PyPI's trusted publisher for the
+#                 project is alalvera / alalvera-sdk / publish.yml, environment "pypi". No PyPI token exists.
+#
+# npm: the very first version of a new package cannot use a trusted publisher yet, so it alone uses a short-lived
+# token the maintainer stores as the secret NPM_TOKEN. After it, the package's trusted publisher is set to this
+# workflow (stage only), the token is deleted, and NODE_AUTH_TOKEN below is simply empty.
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - 'js-*'
+      - 'py-*'
+
+jobs:
+  npm:
+    name: Stage @alalvera/sdk on npm
+    if: startsWith(github.ref_name, 'js-')
+    runs-on: ubuntu-latest
+    permissions:
+      # The OIDC token npm trusted publishing and provenance need.
+      id-token: write
+      contents: read
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
+          registry-url: 'https://registry.npmjs.org'
+      - name: The tag names the package's version
+        run: |
+          test "js-$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - name: Stage the release
+        # `npm stage` needs npm 11.15 or newer; the version is logged for the record.
+        run: |
+          npm --version
+          npm pack --dry-run
+          npm stage publish --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  pypi:
+    name: Publish alalvera on PyPI
+    if: startsWith(github.ref_name, 'py-')
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      # The OIDC token PyPI trusted publishing needs.
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - name: The tag names the package's version
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"$/\1/p' python/pyproject.toml)"
+          test "py-${version}" = "${GITHUB_REF_NAME}"
+      - name: Test and build
+        run: |
+          python -m unittest discover -s python/tests -v
+          python -m pip install --upgrade build
+          python -m build python
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: python/dist

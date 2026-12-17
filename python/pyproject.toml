@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alalvera"
+version = "0.1.0"
+description = "Send finished chatbot conversations to Alalvera for an independent audit. Standard library only, never blocks or breaks the bot."
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = []
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Alalvera", email = "info@alalvera.net" }]
+keywords = ["alalvera", "chatbot", "ai", "audit", "conversation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Operating System :: OS Independent",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://alalvera.net/sdk"
+Source = "https://github.com/alalvera/alalvera-sdk"
+
+[tool.setuptools]
+packages = ["alalvera"]
+
+[tool.setuptools.package-data]
+alalvera = ["py.typed"]

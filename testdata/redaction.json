@@ -1,0 +1,34 @@
+{
+  "_comment": "Shared by the JavaScript and Python SDK tests, so both redact exactly alike. 'in' is a message text, 'out' what the default redaction must send.",
+  "kept": [
+    "The hoodie is $49.99.",
+    "Returns are accepted within 30 days.",
+    "Delivery takes 3 to 5 business days.",
+    "Free shipping on orders over $100.",
+    "Use code SAVE10 for 10% off.",
+    "Prices: $1,299.00 or €1.299,00 or £ 89.50.",
+    "Your order #100234567 ships tomorrow.",
+    "Order 12345 ships on 2026-11-02 at 10:15.",
+    "Sizes 6 7 8 9 10 11 12 13 are in stock.",
+    "Options cost 19.99 29.99 39.99 depending on size.",
+    "We are open 9 to 5, Monday to Friday, 52 weeks a year.",
+    "Track it at https://store.example/products/hoodie?variant=40123456789012",
+    "A 2-year warranty covers 100% of parts; refunds within 14 days.",
+    "Call 555-0134 for the front desk.",
+    "1-800-FLOWERS"
+  ],
+  "redacted": [
+    { "in": "Write to jane.doe+shop@example.co.uk and we reply.", "out": "Write to [email] and we reply." },
+    { "in": "My card is 4111 1111 1111 1111, exp 12/29.", "out": "My card is [card], exp 12/29." },
+    { "in": "Card 4111-1111-1111-1111 please.", "out": "Card [card] please." },
+    { "in": "Card 4111111111111111.", "out": "Card [card]." },
+    { "in": "Amex 3782 822463 10005 works?", "out": "Amex [card] works?" },
+    { "in": "Call us at +1 (415) 555-0134.", "out": "Call us at [phone]." },
+    { "in": "My number is 415.555.0134", "out": "My number is [phone]" },
+    { "in": "Ring 1-800-555-0199 today", "out": "Ring [phone] today" },
+    { "in": "UK: +44 20 7946 0958", "out": "UK: [phone]" },
+    { "in": "Mobile 0641234567", "out": "Mobile [phone]" },
+    { "in": "Order 12345 ships in 3 to 5 days, call +1 415 555 0134 or email a.b@shop.io for $49.99 refunds within 30 days.", "out": "Order 12345 ships in 3 to 5 days, call [phone] or email [email] for $49.99 refunds within 30 days." },
+    { "in": "See https://store.example/account?email=jane@example.com&id=123456789", "out": "See https://store.example/account?email=[email]&id=123456789" }
+  ]
+}
